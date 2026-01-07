@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <link href="styles.css" rel="stylesheet">
+    <title>My Webpage</title>
+</head>
+
+<body class="index">
+    <header>
+        <nav class="navbar fixed-top navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">Project</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Explore
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="sun.html">Sun</a></li>
+                                <li><a class="dropdown-item" href="planets.html">Planets</a></li>
+                                <li><a class="dropdown-item" href="dwarf_planet.html">Dwarf-planets</a></li>
+                            </ul>
+                        </li>
+                </div>
+            </div>
+        </nav>
+        <video class="video-background" autoplay muted loop>
+            <source src="./static/cover_video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="content">
+            <h1>Welcome to the Solar System</h1>
+            <h2 class="expore">Let's Explore</h2>
+        </div>
+    </header>
+    <main>
+        <!-- sun card -->
+        <a href="./sun.html">
+            <div class="card">
+                <h3>Sun</h3>
+                <img loading="lazy" src="./static/sun.png" alt="sun">
+            </div>
+        </a>
+        <!-- planet card -->
+        <a href="./planets.html">
+            <div class="card" id="planet-cover">
+                <h3>Planets</h3>
+                <img loading="lazy" src="./static/Planets/earth.png" alt="planets" id="planets">
+            </div>
+        </a>
+        <a href="./dwarf_planet.html">
+            <div class="card" id="dwarf-cover">
+                <h3>dwarf-planets</h3>
+                <img loading="lazy" src="./static/dwarf planets/pluto.png" alt="dwarf planets" id="dwarf-planet">
+            </div>
+        </a>
+    </main>
+    <footer>
+        <p>Copyright&copy;<span id="year"></span> Design by Chamodya</p>
+        <p class="cs50"><b>I ♥ CS50</b></p>
+    </footer>
+
+    <script>
+        const planet = document.getElementById('planets');
+        const dwarfPlanet = document.getElementById('dwarf-planet');
+        const cover = document.getElementById('planet-cover');
+        const dwarfCover = document.getElementById('dwarf-cover');
+        const date = new Date();
+        document.getElementById('year').textContent = date.getFullYear();
+
+
+        const planets = ["mercury.png", "venus.png", "earth.png", "mars.png", "jupiter.png", "saturn.png", "uranus.png", "neptune.png"];
+        const dwarfs = ["ceres.png", "eris.png", "huamea.png", "makemake.png", "pluto.png"];
+
+        let count = 0;
+        let intervalId = null;
+
+        cover.addEventListener('mouseover', () => {
+            if (intervalId === null) {
+                intervalId = setInterval(() => {
+                    planet.src = `./static/Planets/${planets[count]}`;
+                    count = (count + 1) % planets.length;
+                }, 1000)
+            }
+        });
+
+        cover.addEventListener('mouseout', () => {
+            clearInterval(intervalId);
+            intervalId = null;
+            count = 0;
+            planet.src = `./static/Planets/${planets[2]}`;
+        });
+
+        dwarfCover.addEventListener('mouseover', () => {
+            if (intervalId === null) {
+                intervalId = setInterval(() => {
+                    dwarfPlanet.src = `./static/dwarf planets/${dwarfs[count]}`;
+                    count = (count + 1) % dwarfs.length;
+                }, 1000)
+            }
+        });
+
+        dwarfCover.addEventListener('mouseout', () => {
+            clearInterval(intervalId);
+            intervalId = null;
+            count = 0;
+            dwarfPlanet.src = `./static/dwarf planets/${dwarfs[4]}`;
+        });
+    </script>
+
+</body>
+
+</html>
